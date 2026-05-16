@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>知识图谱 · 农渔业大模型</title>
+    <link rel="stylesheet" href="/static/styles.css" />
+    <style>
+      .kg-wrap {
+        height: calc(100vh - 120px);
+        min-height: 520px;
+        border: 1px solid var(--border);
+        border-radius: 16px;
+        background: linear-gradient(180deg, rgba(255,255,255,.05), rgba(255,255,255,.02));
+        box-shadow: var(--shadow);
+        overflow: hidden;
+      }
+      #kg {
+        height: 100%;
+      }
+      .kgbar{
+        display:flex;
+        align-items:center;
+        justify-content:space-between;
+        gap:12px;
+      }
+      .kgbar .left{
+        display:flex;
+        align-items:center;
+        gap:10px;
+      }
+      .backlink{
+        color: rgba(118,169,255,.95);
+        text-decoration:none;
+        font-weight:800;
+      }
+      .backlink:hover{text-decoration:underline}
+      .search{
+        width: 320px;
+        max-width: 55vw;
+        background: var(--panel2);
+        border:1px solid var(--border);
+        border-radius: 12px;
+        padding: 8px 10px;
+        color: var(--text);
+        outline:none;
+      }
+      .pill{
+        color: var(--muted);
+        font-size:12px;
+      }
+      .legend{
+        display:flex;
+        gap:10px;
+        flex-wrap:wrap;
+        align-items:center;
+        justify-content:flex-end;
+      }
+      .tag{
+        display:inline-flex;
+        align-items:center;
+        gap:6px;
+        padding: 6px 10px;
+        border:1px solid var(--border);
+        border-radius:999px;
+        background: rgba(255,255,255,.03);
+        color: var(--muted);
+        font-size:12px;
+      }
+      .dot{width:10px;height:10px;border-radius:999px;display:inline-block}
+
+      .kg-controls{
+        position:absolute;
+        right: 14px;
+        bottom: 14px;
+        z-index: 50;
+        display:flex;
+        flex-direction:column;
+        gap:10px;
+        pointer-events: auto;
+      }
+      .kg-controls button{
+        width:44px;
+        height:44px;
+        border-radius: 14px;
+        font-weight: 900;
+        background: rgba(15,23,48,.85);
+        backdrop-filter: blur(8px);
+      }
+    </style>
+  </head>
+  <body>
+    <div class="app">
+      <header class="topbar">
+        <div class="kgbar">
+          <div class="left">
+            <a class="backlink" href="/">← 返回对话</a>
+            <div>
+              <div class="title">知识图谱（农渔业）</div>
+              <div class="subtitle">拖拽节点、滚轮缩放、点击高亮邻居</div>
+            </div>
+          </div>
+          <input id="search" class="search" placeholder="搜索节点（例如：稻瘟病 / 水质 / 饲料）" />
+        </div>
+        <div class="legend">
+          <span class="tag"><span class="dot" style="background:#76a9ff"></span>作物/养殖对象</span>
+          <span class="tag"><span class="dot" style="background:#87ffd7"></span>病害/风险</span>
+          <span class="tag"><span class="dot" style="background:#ffd27a"></span>环境/指标</span>
+          <span class="tag"><span class="dot" style="background:#c7a7ff"></span>措施/投入品</span>
+        </div>
+      </header>
+
+      <main class="main">
+        <div class="kg-wrap">
+          <div id="kg"></div>
+          <div class="kg-controls" aria-label="缩放控制">
+            <button id="zoomIn" type="button" title="放大">+</button>
+            <button id="zoomOut" type="button" title="缩小">−</button>
+            <button id="zoomReset" type="button" title="复位">⟲</button>
+          </div>
+        </div>
+      </main>
+
+      <footer class="composer" style="display:none"></footer>
+    </div>
+
+    <!-- vis-network (CDN) -->
+    <script src="https://unpkg.com/vis-network/standalone/umd/vis-network.min.js"></script>
+    <script src="/static/kg.js"></script>
+  </body>
+</html>
+

@@ -1,0 +1,12 @@
+fastapi==0.115.8
+uvicorn[standard]==0.34.0
+python-multipart==0.0.20
+python-dotenv==1.0.1
+openai==1.63.2
+pydantic==2.10.6
+
+pillow==10.4.0
+
+# web search (optional)
+httpx==0.28.1
+duckduckgo_search==7.2.1

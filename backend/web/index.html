@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>基于专家知识领域增强的农-水产品病害预测专家大模型</title>
+    <link rel="stylesheet" href="/static/styles.css" />
+  </head>
+  <body>
+    <div class="app">
+      <header class="topbar">
+        <div class="brand">
+          <div class="logo">农渔</div>
+          <div>
+            <div class="title">基于专家知识领域增强的农-水产品病害预测专家大模型</div>
+            <div class="subtitle">文本 / 文+多图（流式输出）</div>
+          </div>
+        </div>
+        <div class="hint">
+          <a class="navlink" href="/kg">知识图谱</a>
+          <span class="sep">·</span>
+          可直接多选上传图片，让模型对比/识别/解释；回答为流式输出。
+        </div>
+      </header>
+
+      <main class="main">
+        <div id="chat" class="chat"></div>
+      </main>
+
+      <footer class="composer">
+        <div id="composerPreviews" class="previews" aria-label="已选择的图片预览"></div>
+        <div class="row">
+          <textarea id="prompt" rows="2" placeholder="输入问题，例如：请判断这几张叶片是否有病害，并给出建议（可选上传图片）"></textarea>
+          <button id="sendBtn" class="primary">发送</button>
+        </div>
+
+        <div class="row tools">
+          <label class="file">
+            <input id="imageFiles" type="file" accept="image/*" multiple />
+            <span>上传图片（可多选）</span>
+          </label>
+          <label class="toggle">
+            <input id="useSearch" type="checkbox" />
+            <span>联网搜索</span>
+          </label>
+          <button id="clearBtn" class="ghost">清空对话</button>
+        </div>
+      </footer>
+    </div>
+
+    <script src="/static/app.js"></script>
+  </body>
+</html>
+
